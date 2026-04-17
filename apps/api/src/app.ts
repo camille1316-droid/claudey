@@ -7,8 +7,6 @@ import authRoutes from './routes/auth.routes';
 import businessRoutes from './routes/business.routes';
 import generateRoutes from './routes/generate.routes';
 import postsRoutes from './routes/posts.routes';
-import platformsRoutes from './routes/platforms.routes';
-import publishRoutes from './routes/publish.routes';
 import { getConfig } from './config';
 
 export async function buildApp() {
@@ -35,8 +33,6 @@ export async function buildApp() {
   await app.register(businessRoutes, { prefix: '/api/v1/business' });
   await app.register(generateRoutes, { prefix: '/api/v1/generate' });
   await app.register(postsRoutes, { prefix: '/api/v1/posts' });
-  await app.register(platformsRoutes, { prefix: '/api/v1/platforms' });
-  await app.register(publishRoutes, { prefix: '/api/v1/publish' });
 
   app.get('/health', async () => ({ ok: true }));
 

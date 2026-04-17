@@ -29,20 +29,6 @@ CREATE TABLE `generation_runs` (
 	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `platform_connections` (
-	`id` text PRIMARY KEY NOT NULL,
-	`user_id` text NOT NULL,
-	`platform` text NOT NULL,
-	`access_token` text NOT NULL,
-	`refresh_token` text,
-	`token_expires_at` integer,
-	`platform_user_id` text,
-	`platform_username` text,
-	`scopes` text DEFAULT '[]' NOT NULL,
-	`connected_at` integer NOT NULL,
-	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
-);
---> statement-breakpoint
 CREATE TABLE `post_variants` (
 	`id` text PRIMARY KEY NOT NULL,
 	`post_id` text NOT NULL,

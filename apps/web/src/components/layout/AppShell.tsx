@@ -7,7 +7,6 @@ import {
   Sparkles,
   ListChecks,
   Building2,
-  Link2,
   LogOut,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -18,7 +17,6 @@ const NAV = [
   { to: '/generate', icon: Sparkles, label: 'Generate' },
   { to: '/queue', icon: ListChecks, label: 'Queue' },
   { to: '/business', icon: Building2, label: 'Business Profile' },
-  { to: '/connect-platforms', icon: Link2, label: 'Connect Platforms' },
 ];
 
 export function AppShell() {

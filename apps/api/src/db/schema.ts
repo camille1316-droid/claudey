@@ -29,19 +29,6 @@ export const business_profiles = sqliteTable('business_profiles', {
   updated_at: integer('updated_at').notNull(),
 });
 
-export const platform_connections = sqliteTable('platform_connections', {
-  id: text('id').primaryKey(),
-  user_id: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
-  platform: text('platform').notNull(),
-  access_token: text('access_token').notNull(),
-  refresh_token: text('refresh_token'),
-  token_expires_at: integer('token_expires_at'),
-  platform_user_id: text('platform_user_id'),
-  platform_username: text('platform_username'),
-  scopes: text('scopes').notNull().default('[]'),
-  connected_at: integer('connected_at').notNull(),
-});
-
 export const posts = sqliteTable('posts', {
   id: text('id').primaryKey(),
   user_id: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),

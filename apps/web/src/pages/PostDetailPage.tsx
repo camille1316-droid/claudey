@@ -10,10 +10,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   XCircle,
-  Send,
   Instagram,
   Video,
-  AlertCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '../lib/utils';
@@ -132,8 +130,6 @@ export function PostDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [activeVariant, setActiveVariant] = useState(0);
-  const [imageUrl, setImageUrl] = useState('');
-  const [showPublish, setShowPublish] = useState(false);
 
   const { data: post, isLoading } = useQuery<Post>({
     queryKey: ['post', id],
@@ -157,22 +153,6 @@ export function PostDetailPage() {
       queryClient.invalidateQueries({ queryKey: ['posts'] });
       toast.success('Post discarded');
       navigate('/queue');
-    },
-    onError: (err: Error) => toast.error(err.message),
-  });
-
-  const publish = useMutation({
-    mutationFn: (platforms: string[]) =>
-      api.publish.now(id!, platforms, imageUrl || undefined),
-    onSuccess: (data) => {
-      const res = data as { results: Record<string, { success: boolean; error?: string }> };
-      for (const [platform, result] of Object.entries(res.results)) {
-        if (result.success) toast.success(`Published to ${platform}!`);
-        else toast.error(`${platform}: ${result.error}`);
-      }
-      queryClient.invalidateQueries({ queryKey: ['post', id] });
-      queryClient.invalidateQueries({ queryKey: ['posts'] });
-      setShowPublish(false);
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -221,15 +201,6 @@ export function PostDetailPage() {
             </button>
           )}
 
-          {['approved', 'scheduled'].includes(post.status) && (
-            <button
-              onClick={() => setShowPublish(true)}
-              className="flex items-center gap-1.5 text-sm bg-brand-600 text-white px-3 py-1.5 rounded-lg hover:bg-brand-700 transition-colors"
-            >
-              <Send className="w-4 h-4" />
-              Publish
-            </button>
-          )}
         </div>
       </div>
 
@@ -275,52 +246,6 @@ export function PostDetailPage() {
         </div>
       </div>
 
-      {/* Publish modal */}
-      {showPublish && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h2 className="text-lg font-semibold text-gray-900 mb-1">Publish Post</h2>
-            <p className="text-sm text-gray-500 mb-4">
-              Your approved content will be posted to the selected platforms
-            </p>
-
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4 flex gap-2">
-              <AlertCircle className="w-4 h-4 text-yellow-600 shrink-0 mt-0.5" />
-              <p className="text-xs text-yellow-700">
-                Instagram and TikTok require a publicly accessible image URL. Paste the URL of your AI avatar image below.
-              </p>
-            </div>
-
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-              <input
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-                placeholder="https://your-image-url.com/avatar.jpg"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-              />
-            </div>
-
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowPublish(false)}
-                className="flex-1 text-sm text-gray-600 border border-gray-300 rounded-lg py-2 hover:bg-gray-50"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() =>
-                  publish.mutate(post.variants.map((v) => v.platform))
-                }
-                disabled={publish.isPending}
-                className="flex-1 text-sm bg-brand-600 text-white rounded-lg py-2 hover:bg-brand-700 disabled:opacity-50"
-              >
-                {publish.isPending ? 'Publishing…' : 'Publish Now'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
