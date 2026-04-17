@@ -7,7 +7,6 @@ const schema = z.object({
   APP_URL: z.string().default('http://localhost:5173'),
 
   SESSION_SECRET: z.string().min(16),
-  ENCRYPTION_SECRET: z.string().length(64),
 
   DATABASE_URL: z.string().default('file:./data/socialforge.db'),
 
